@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="seed-initial">
+
+
+    <party.Party partyId="P100" partyTypeEnumId="PERSON"/>
+    <party.Person partyId="P100" firstName="John" lastName="Doe"/>
+
+    <party.Party partyId="G100" partyTypeEnumId="PARTY_GROUP"/>
+    <party.PartyGroup partyId="G100" groupName="Acme Corp"/>
+
+
+    <party.ContactMech contactMechId="CM100" contactMechTypeEnumId="EMAIL" infoString="john.doe@example.com"/>
+    <party.ContactMech contactMechId="CM200" contactMechTypeEnumId="TELECOM_NUMBER" infoString="+91-9999999999"/>
+
+
+    <party.PartyContactMech partyId="P100" contactMechId="CM100" fromDate="2024-01-01T00:00:00"/>
+    <party.PartyContactMech partyId="P100" contactMechId="CM200" fromDate="2024-01-01T00:00:00"/>
+
+</entity-facade-xml>

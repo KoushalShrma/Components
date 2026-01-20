@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-2.1.xsd">
+
+    <transition name="createPerson">
+<!--        <service-call name="create#party.Person"/>-->
+        <service-call name="party.PartyServices.create#PersonGroovy"/>
+        <default-response url="."/>
+    </transition>
+
+
+    <transition name="deletePerson">
+        <service-call name="delete#party.Person"/>
+        <default-response url="."/>
+    </transition>
+
+    <actions>
+        <entity-find entity-name="party.Person" list="personList">
+            <search-form-inputs/></entity-find>
+    </actions>
+    <widgets>
+
+        <container-dialog id="CreatePersonDialog" button-text="Create Person">
+            <form-single name="CreatePerson" transition="createPerson">
+
+                <auto-fields-entity entity-name="party.Person" field-type="edit"/>
+                <field name="submitButton"><default-field title="Create"><submit/></default-field></field>
+            </form-single>
+        </container-dialog>
+
+        <container-dialog id="DeletePersonDialog" button-text="Delete Person">
+            <form-single name="DeletePerson" transition="deletePerson">
+                <!--                <auto-fields-entity entity-name="party.Party" field-type="edit"/>-->
+                <field name="personId"><default-field title="Person Id"><text-area/></default-field></field>
+                <field name="submitButton"><default-field title="Delete"><submit/></default-field></field>
+            </form-single>
+        </container-dialog>
+
+        <form-list name="ListPerson" list="personList" header-dialog="true" skip-form="true">
+            <auto-fields-entity entity-name="party.Person" field-type="find-display"/>
+        </form-list>
+    </widgets>
+</screen>

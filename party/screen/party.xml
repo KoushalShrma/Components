@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-2.1.xsd">
+    <subscreens default-item="PartyScreen"/>
+    <widgets>
+        <label type="h1" text="Screen"/>
+        <render-mode>
+            <text type="html,vuet" location="component://party/screen/party/title.html"/>
+        </render-mode>
+        <subscreens-active/>
+    </widgets>
+</screen>

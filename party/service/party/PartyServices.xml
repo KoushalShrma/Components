@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/service-definition-3.xsd">
+
+    <!-- SERVICE: create#Person - Main Assignment Service -->
+    <service verb="create" noun="Person" allow-remote="true">
+        <in-parameters>
+            <parameter name="partyId" type="String" required="true"/>
+            <parameter name="firstName" type="String" required="true"/>
+            <parameter name="lastName" type="String" required="true"/>
+            <parameter name="dateOfBirth" type="Date"/>
+        </in-parameters>
+        <out-parameters>
+            <parameter name="responseMessage" type="String"/>
+            <parameter name="partyId" type="String"/>
+        </out-parameters>
+        <actions>
+            <!-- Verify Party exists -->
+            <entity-find-one entity-name="party.Party" value-field="existingParty">
+                <field-map field-name="partyId"/>
+            </entity-find-one>
+
+            <if condition="existingParty == null">
+                <message error="true">Party with ID '${partyId}' does not exist. Please create a Party first.</message>
+                <return/>
+            </if>
+
+            <!-- Check duplicate Person -->
+            <entity-find-one entity-name="party.Person" value-field="existingPerson">
+                <field-map field-name="partyId"/>
+            </entity-find-one>
+
+            <if condition="existingPerson != null">
+                <message error="true">Person already exists for Party ID '${partyId}'.</message>
+                <return/>
+            </if>
+
+            <!-- Create Person -->
+            <entity-make-value entity-name="party.Person" value-field="newPerson"/>
+            <entity-set value-field="newPerson" include="all"/>
+            <entity-create value-field="newPerson"/>
+
+            <!-- Set response message -->
+            <set field="responseMessage" value="Person ${firstName} ${lastName} created successfully!"/>
+        </actions>
+    </service>
+
+    <!-- SERVICE: create#PersonGroovy - Groovy Script Version -->
+    <service verb="create" noun="PersonGroovy" type="script"
+             location="component://party/service/party/createPersonGroovy.groovy"
+             allow-remote="true">
+        <in-parameters>
+            <parameter name="partyId" type="String" required="true"/>
+            <parameter name="firstName" type="String"/>
+            <parameter name="lastName" type="String"/>
+            <parameter name="dateOfBirth" type="Date"/>
+        </in-parameters>
+        <out-parameters>
+            <parameter name="responseMessage" type="String"/>
+            <parameter name="partyId" type="String"/>
+        </out-parameters>
+    </service>
+
+    <!-- SERVICE: get#Person -->
+    <service verb="get" noun="Person" allow-remote="true">
+        <in-parameters>
+            <parameter name="partyId" type="String" required="true"/>
+        </in-parameters>
+        <out-parameters>
+            <parameter name="person" type="Map"/>
+            <parameter name="responseMessage" type="String"/>
+        </out-parameters>
+        <actions>
+            <entity-find-one entity-name="party.Person" value-field="personValue">
+                <field-map field-name="partyId"/>
+            </entity-find-one>
+
+            <if condition="personValue == null">
+                <message error="true">Person not found for Party ID '${partyId}'.</message>
+                <return/>
+            </if>
+
+            <set field="person" from="personValue.getMap()"/>
+            <set field="responseMessage" value="Person found successfully!"/>
+        </actions>
+    </service>
+
+    <!-- SERVICE: update#Person -->
+    <service verb="update" noun="Person" allow-remote="true">
+        <in-parameters>
+            <parameter name="partyId" type="String" required="true"/>
+            <parameter name="firstName" type="String"/>
+            <parameter name="lastName" type="String"/>
+            <parameter name="dateOfBirth" type="Date"/>
+        </in-parameters>
+        <out-parameters>
+            <parameter name="responseMessage" type="String"/>
+        </out-parameters>
+        <actions>
+            <entity-find-one entity-name="party.Person" value-field="existingPerson">
+                <field-map field-name="partyId"/>
+            </entity-find-one>
+
+            <if condition="existingPerson == null">
+                <message error="true">Person not found for Party ID '${partyId}'.</message>
+                <return/>
+            </if>
+
+            <entity-set value-field="existingPerson" include="nonpk"/>
+            <entity-update value-field="existingPerson"/>
+
+            <set field="responseMessage" value="Person updated successfully!"/>
+        </actions>
+    </service>
+
+    <!-- SERVICE: delete#Person -->
+    <service verb="delete" noun="Person" allow-remote="true">
+        <in-parameters>
+            <parameter name="partyId" type="String" required="true"/>
+        </in-parameters>
+        <out-parameters>
+            <parameter name="responseMessage" type="String"/>
+        </out-parameters>
+        <actions>
+            <entity-find-one entity-name="party.Person" value-field="existingPerson">
+                <field-map field-name="partyId"/>
+            </entity-find-one>
+
+            <if condition="existingPerson == null">
+                <message error="true">Person not found for Party ID '${partyId}'.</message>
+                <return/>
+            </if>
+
+            <entity-delete value-field="existingPerson"/>
+            <set field="responseMessage" value="Person deleted successfully!"/>
+        </actions>
+    </service>
+
+</services>

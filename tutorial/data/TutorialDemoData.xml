@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="demo">
+
+    <tutorial.Tutorial tutorialId="1" tutorialName="Let Koushal Learn" description="Let him learn" createdDate="2024-01-01"/>
+    <tutorial.Tutorial tutorialId="2" tutorialName="Let John Learn" description="Let him learn too" createdDate="2024-01-02"/>
+    <tutorial.Tutorial tutorialId="3" tutorialName="Let Koushal Learn" description="Let him learn" createdDate="2024-01-01"/>
+    <tutorial.Tutorial tutorialId="4" tutorialName="Let John Learn" description="Let him learn too" createdDate="2024-01-02"/>
+
+</entity-facade-xml>
