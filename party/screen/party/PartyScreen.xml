@@ -7,8 +7,17 @@
 <!--        <actions>-->
 <!--            <log level="info" message="Creating Party with partyId: ${partyId} ${partyTypeEnumId} ${context}"/>-->
 <!--        </actions>-->
-        <default-response url="../PersonScreen"/>
+
+        <conditional-response url="../PersonScreen?partyId=${partyId}">
+            <condition><expression>partyTypeEnumId == 'PERSON'</expression></condition>
+        </conditional-response>
+        <conditional-response url="../PartyGroupScreen?partyId=${partyId}">
+            <condition><expression>partyTypeEnumId == 'PARTY_GROUP'</expression></condition>
+        </conditional-response>
+
+        <default-response url="."/>
     </transition>
+
 
 
     <transition name="deleteParty">

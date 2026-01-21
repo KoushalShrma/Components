@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-2.1.xsd">
+
+    <parameter name="partyId"/>
+    <parameter name="contactMechId"/>
+
+    <transition name="createPartyContactMech">
+        <service-call name="create#party.PartyContactMech"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="deletePartyContactMech">
+        <service-call name="delete#party.PartyContactMech"/>
+        <default-response url="."/>
+    </transition>
+
+    <actions>
+        <entity-find entity-name="party.PartyContactMech" list="partyContactMechList">
+            <search-form-inputs/></entity-find>
+    </actions>
+    <widgets>
+
+        <container-dialog id="CreatePartyContactMechDialog" button-text="Create Party Contact Mechanism">
+            <form-single name="CreatePartyContactMech" transition="createPartyContactMech">
+                <field name="partyId" from="partyId">
+                    <default-field title="Party ID">
+                        <text-line/>
+                    </default-field>
+                </field>
+                <field name="contactMechId" from="contactMechId">
+                    <default-field title="Contact Mech ID">
+                        <text-line/>
+                    </default-field>
+                </field>
+                <field name="fromDate">
+                    <default-field title="From Date">
+                        <date-time/>
+                    </default-field>
+                </field>
+                <field name="thruDate">
+                    <default-field title="Thru Date">
+                        <date-time/>
+                    </default-field>
+                </field>
+                <field name="submitButton"><default-field title="Create"><submit/></default-field></field>
+            </form-single>
+        </container-dialog>
+
+<!--        <container-dialog id="DeletePartyContactMechDialog" button-text="Delete Party Contact Mechanism">-->
+<!--            <form-single name="PartyContactMech" transition="deletePartyContactMech">-->
+<!--                &lt;!&ndash;                <auto-fields-entity entity-name="party.Party" field-type="edit"/>&ndash;&gt;-->
+<!--                <field name="partyId"><default-field title="Party Id"><text-area/></default-field></field>-->
+<!--                <field name="submitButton"><default-field title="Delete"><submit/></default-field></field>-->
+<!--            </form-single>-->
+<!--        </container-dialog>-->
+
+        <form-list name="ListPartyContactMech" list="partyContactMechList" header-dialog="true" skip-form="true">
+            <auto-fields-entity entity-name="party.PartyContactMech" field-type="find-display"/>
+        </form-list>
+    </widgets>
+</screen>

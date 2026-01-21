@@ -3,17 +3,27 @@
 
 
     <party.Party partyId="P100" partyTypeEnumId="PERSON"/>
-    <party.Person partyId="P100" firstName="John" lastName="Doe"/>
+    <party.Person partyId="P100" firstName="Koushal" lastName="Sharma"/>
 
     <party.Party partyId="G100" partyTypeEnumId="PARTY_GROUP"/>
-    <party.PartyGroup partyId="G100" groupName="Acme Corp"/>
+    <party.PartyGroup partyId="G100" groupName="Hotwax Systems"/>
 
 
-    <party.ContactMech contactMechId="CM100" contactMechTypeEnumId="EMAIL" infoString="john.doe@example.com"/>
-    <party.ContactMech contactMechId="CM200" contactMechTypeEnumId="TELECOM_NUMBER" infoString="+91-9999999999"/>
+    <party.ContactMech contactMechId="CM100" contactMechTypeEnumId="EMAIL" infoString="koushalshrma@gmail.com"/>
+    <party.ContactMech contactMechId="CM200" contactMechTypeEnumId="TELECOM_NUMBER" infoString="+918109133203"/>
+    <party.ContactMech contactMechId="CM300" contactMechTypeEnumId="POSTAL_ADDRESS" infoString="B-16 Royal Town Colony"/>
+
+    <party.ContactMech contactMechId="CM400" contactMechTypeEnumId="EMAIL" infoString="koushalshrma@hotwax.com"/>
+    <party.ContactMech contactMechId="CM500" contactMechTypeEnumId="TELECOM_NUMBER" infoString="+918109133203"/>
+
 
 
     <party.PartyContactMech partyId="P100" contactMechId="CM100" fromDate="2024-01-01T00:00:00"/>
     <party.PartyContactMech partyId="P100" contactMechId="CM200" fromDate="2024-01-01T00:00:00"/>
+    <party.PartyContactMech partyId="P100" contactMechId="CM300" fromDate="2024-01-01T00:00:00"/>
+
+
+    <party.PartyContactMech partyId="G100" contactMechId="CM400" fromDate="2025-01-01T00:00:00"/>
+    <party.PartyContactMech partyId="G100" contactMechId="CM500" fromDate="2025-01-01T00:00:00"/>
 
 </entity-facade-xml>

@@ -106,6 +106,19 @@ if (existingPerson != null) {
     return
 }
 
+
+
+// to check if party group exist for the same party id
+
+def existingPartyGroup = ec.entity.find("party.PartyGroup")
+        .condition("partyId", partyId)
+        .one()
+
+if (existingPartyGroup != null) {
+    ec.message.addError("A Party Group already exists for Party ID '${partyId}'. Cannot create duplicate Party Group.")
+    return
+}
+
 // =============================================================================================
 // STEP 4: CREATE PERSON (Assignment Requirement)
 // "Ensure the Person is created only if the Party exists"

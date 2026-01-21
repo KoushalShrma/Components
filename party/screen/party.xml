@@ -3,7 +3,7 @@
         xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-2.1.xsd">
     <subscreens default-item="PartyScreen"/>
     <widgets>
-        <label type="h1" text="Screen"/>
+        <label type="h1" text="Management Screens"/>
         <render-mode>
             <text type="html,vuet" location="component://party/screen/party/title.html"/>
         </render-mode>

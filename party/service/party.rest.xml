@@ -1,311 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-===============================================================================================
-FILE: party.rest.xml
-LOCATION: runtime/component/party/service/
-PURPOSE: REST API endpoints define karta hai Party component ke liye
-         (Defines REST API endpoints for the Party component)
 
-ASSIGNMENT STEP 3: Expose the Service as a REST API
-- A REST endpoint is defined for the create Person service
-- The endpoint accepts an HTTP POST request
-
-MOQUI DOCUMENTATION REFERENCE:
-- REST API files component ke service/ directory mein hote hain
-- File name format: {name}.rest.xml
-- URL pattern: /rest/s1/{name}/{resource}
-
-EXPLANATION IN HINGLISH:
-- REST API: Web services ka ek standard hai jo HTTP methods use karta hai
-  (REST API: A standard for web services that uses HTTP methods)
-- Yeh file batati hai ki kaunsi URL pe kaunsi service call hogi
-  (This file tells which service will be called on which URL)
-- Swagger documentation automatically generate hoti hai is file se
-  (Swagger documentation is automatically generated from this file)
-
-URL STRUCTURE:
-- Base URL: http://localhost:8080/rest/s1/party
-- Endpoint: /persons
-- Full URL: http://localhost:8080/rest/s1/party/persons
-===============================================================================================
--->
 <resource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/rest-api-3.xsd"
           name="party"
-          displayName="Party REST API"
+          displayName="Party REST APIs"
           version="1.0">
 
-    <!--
-    ===============================================================================================
-    RESOURCE: persons
-    PURPOSE: Person entity ke liye CRUD operations expose karta hai
-             (Exposes CRUD operations for Person entity)
 
-    ASSIGNMENT REQUIREMENT:
-    - REST endpoint for create Person service ✓
-    - Endpoint accepts HTTP POST request ✓
-
-    URL: /rest/s1/party/persons
-
-    HTTP METHODS:
-    - POST /persons → Create new person (Assignment main requirement)
-    - GET /persons/{partyId} → Get single person (for testing)
-    ===============================================================================================
-    -->
-    <resource name="persons" description="Person entity operations - Assignment REST API">
-
-        <!--
-        ===============================================================================================
-        METHOD: POST (Create new person) - MAIN ASSIGNMENT REQUIREMENT
-        URL: POST /rest/s1/party/persons
-        PURPOSE: Naya Person record create karna (To create new Person record)
-
-        ASSIGNMENT STEP 3 REQUIREMENT:
-        ✓ REST endpoint defined for create Person service
-        ✓ Endpoint accepts HTTP POST request
-        SERVICE CALLED: party.PartyServices.create#Person
-        - Yeh service PartyServices.xml mein defined hai
-          (This service is defined in PartyServices.xml)
-        - Service name format: {package}.{FileName}.{verb}#{noun}
-          (Service name format as per Moqui documentation)
-
-        REQUEST BODY (JSON):
-        {
-            "partyId": "PARTY001",      ← Required (Party must exist)
-            "firstName": "Rahul",        ← Required
-            "lastName": "Sharma",        ← Required
-            "dateOfBirth": "1990-05-15"  ← Optional (YYYY-MM-DD format)
-        }
-
-        RESPONSE (Success):
-        {
-            "responseMessage": "Person Rahul Sharma created successfully!",
-            "partyId": "PARTY001"
-        }
-
-        RESPONSE (Error - Party not found):
-        {
-            "errors": "Party with ID 'PARTY001' does not exist..."
-        }
-
-        HOW TO TEST IN POSTMAN:
-        1. Method: POST
-        2. URL: http://localhost:8080/rest/s1/party/persons
-        3. Headers:
-           - Content-Type: application/json
-           - Authorization: Basic YWRtaW46YWRtaW4= (base64 of admin:admin)
-        4. Body: JSON with required fields
-        ===============================================================================================
-        -->
-        <method type="post" description="Create a new Person record - Main Assignment Requirement">
-            <service name="party.PartyServices.create#PersonGroovy"/>
-        </method>
-
-        <!--
-        ===============================================================================================
-        ID RESOURCE: /persons/{partyId}
-        PURPOSE: Single Person record operations using partyId as path parameter
-                 (Single Person record operations by partyId)
-
-        <id name="partyId">: URL mein dynamic parameter define karta hai
-        (Defines dynamic parameter in URL)
-
-        Example: /persons/PARTY001 → partyId = "PARTY001"
-        ===============================================================================================
-        -->
-        <id name="partyId" description="Party ID - Primary key for Person entity">
-
-            <!--
-            ===============================================================================================
-            METHOD: GET (Get single person)
-            URL: GET /rest/s1/party/persons/{partyId}
-            PURPOSE: Specific Person ki details fetch karna (To fetch specific Person details)
-
-            EXAMPLE:
-            GET http://localhost:8080/rest/s1/party/persons/PARTY001
-
-            SERVICE CALLED: party.PartyServices.get#Person
-            ===============================================================================================
-            -->
-<!--            <method type="get" description="Get Person details by Party ID">-->
-<!--                <service name="party.PartyServices.get#Person"/>-->
-<!--            </method>-->
-
-            <!--
-            ===============================================================================================
-            METHOD: PUT (Update person)
-            URL: PUT /rest/s1/party/persons/{partyId}
-            PURPOSE: Person record update karna (To update Person record)
-
-            SERVICE CALLED: party.PartyServices.update#Person
-            ===============================================================================================
-            -->
-<!--            <method type="put" description="Update Person record">-->
-<!--                <service name="party.PartyServices.update#Person"/>-->
-<!--            </method>-->
-
-            <!--
-            ===============================================================================================
-            METHOD: DELETE (Delete person)
-            URL: DELETE /rest/s1/party/persons/{partyId}
-            PURPOSE: Person record delete karna (To delete Person record)
-
-            SERVICE CALLED: party.PartyServices.delete#Person
-            ===============================================================================================
-            -->
-<!--            <method type="delete" description="Delete Person record">-->
-<!--                <service name="party.PartyServices.delete#Person"/>-->
-<!--            </method>-->
-
-        </id>
-
+<!--party cr op-->
+    <resource name="parties">
+        <method type="post"><entity name="party.Party" operation="create"/></method>
+    </resource>
+    <resource name="parties">
+        <method type="get"><entity name="party.Person" operation="list"/></method>
     </resource>
 
-    <!--
-    ===============================================================================================
-    RESOURCE: parties
-    PURPOSE: Party entity ke liye operations (Operations for Party entity)
-
-    WHY PARTY RESOURCE IS NEEDED?
-    - Person create karne se pehle Party create karna zaroori hai
-      (Party must be created before creating Person)
-    - Party aur Person ka one-to-one relationship hai
-      (Party and Person have one-to-one relationship)
-
-    URL: /rest/s1/party/parties
-    ===============================================================================================
-    -->
-    <resource name="parties" description="Party entity operations - Required before creating Person">
-
-        <!--
-        ===============================================================================================
-        METHOD: GET (List all parties)
-        URL: GET /rest/s1/party/parties
-        PURPOSE: Saare Party records list karna (To list all Party records)
-
-        <entity operation="list">: Direct database query - no service needed
-        (Direct database query without service)
-        ===============================================================================================
-        -->
-<!--        <method type="get" description="List all Party records">-->
-<!--            <entity name="party.Party" operation="list"/>-->
-<!--        </method>-->
-
-        <!--
-        ===============================================================================================
-        METHOD: POST (Create party)
-        URL: POST /rest/s1/party/parties
-        PURPOSE: Naya Party record create karna (To create new Party record)
-
-        IMPORTANT: Person create karne se pehle Party create karo!
-        (Create Party before creating Person!)
-
-        REQUEST BODY:
-        {
-            "partyId": "PARTY001"
-        }
-
-        <entity operation="create">: Direct entity create - uses implicit entity-auto service
-        (Direct entity create using implicit service)
-
-        MOQUI DOCUMENTATION:
-        - entity-auto services don't need to be defined
-        - create#entity.Name is automatically available
-        ===============================================================================================
-        -->
-        <method type="post" description="Create a new Party record">
-            <entity name="party.Party" operation="create"/>
+<!--    person cr op-->
+    <resource name="persons">
+        <method type="post"><service name="part.PartyScreen.create#PersonGroovy"/></method>
+    </resource>
+    <resource name="persons">
+        <method type="get"><entity name="party.Person" operation="list"/></method>
+    </resource>
+    
+<!--    contact mech read op-->
+    <resource name="contacts">
+        <method type="get">
+            <entity name="party.ContactMech" operation="list"/>
         </method>
-
-        <!--
-        ===============================================================================================
-        ID RESOURCE: /parties/{partyId}
-        ===============================================================================================
-        -->
-<!--        <id name="partyId" description="Party ID - Primary key for Party entity">-->
-
-<!--            <method type="get" description="Get Party details by ID">-->
-<!--                <entity name="party.Party" operation="one"/>-->
-<!--            </method>-->
-
-<!--            <method type="delete" description="Delete Party record">-->
-<!--                <entity name="party.Party" operation="delete"/>-->
-<!--            </method>-->
-
-<!--        </id>-->
-
+    </resource>
+    
+<!--    party contact mech read op-->
+    <resource name="party-contacts">
+        <method type="get">
+            <entity name="party.PartyContactMech" operation="list"/>
+        </method>
     </resource>
 
+<!--    party group read op-->
+    <resource name="party-group">
+        <method type="get">
+            <entity name="party.PartyGroup" operation="list"/>
+        </method>
+    </resource>
+    <resource name="party-group">
+        <method type="get">
+            <entity name="party.PartyGroup" operation="list"/>
+        </method>
+    </resource>
 </resource>
-
-<!--
-===============================================================================================
-BEGINNER'S GUIDE - HOW TO TEST REST API (Step 5 of Assignment)
-===============================================================================================
-
-STEP 1: Start Moqui Server
-> cd K:\Project\moqui-framework
-> .\gradlew run
-
-STEP 2: Create Party First (using Postman or curl)
-
-POST http://localhost:8080/rest/s1/party/parties
-Headers:
-  Content-Type: application/json
-  Authorization: Basic YWRtaW46YWRtaW4=
-Body:
-{
-    "partyId": "PARTY001"
-}
-
-STEP 3: Create Person (Main Assignment Test)
-
-POST http://localhost:8080/rest/s1/party/persons
-Headers:
-  Content-Type: application/json
-  Authorization: Basic YWRtaW46YWRtaW4=
-Body:
-{
-    "partyId": "PARTY001",
-    "firstName": "Rahul",
-    "lastName": "Sharma",
-    "dateOfBirth": "1990-05-15"
-}
-
-Expected Response:
-{
-    "responseMessage": "Person Rahul Sharma created successfully!",
-    "partyId": "PARTY001"
-}
-
-STEP 4: Verify Person Created
-
-GET http://localhost:8080/rest/s1/party/persons/PARTY001
-Headers:
-  Authorization: Basic YWRtaW46YWRtaW4=
-
-STEP 5: Test Validation (Without Party)
-
-POST http://localhost:8080/rest/s1/party/persons
-Body:
-{
-    "partyId": "INVALID_PARTY",
-    "firstName": "Test",
-    "lastName": "User"
-}
-
-Expected: Error message saying Party doesn't exist
-
-===============================================================================================
-AUTHORIZATION HEADER EXPLANATION:
-- Format: Basic base64(username:password)
-- admin:admin in base64 = YWRtaW46YWRtaW4=
-- How to encode: echo -n "admin:admin" | base64 (Linux/Mac)
-- Or use online base64 encoder
-===============================================================================================
-
-SWAGGER DOCUMENTATION:
-- URL: http://localhost:8080/rest/api-docs
-- Interactive API testing available
-===============================================================================================
--->

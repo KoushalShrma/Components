@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-2.1.xsd">
+
+    <transition name="createPartyGroup">
+        <!--        <service-call name="create#party.Person"/>-->
+        <service-call name="party.PartyServices.create#PartyGroup"/>
+        <default-response url="../ContactMechScreen?partyId=${partyId}"/>
+    </transition>
+
+
+    <transition name="deletePartyGroup">
+        <service-call name="delete#party.PartyGroup"/>
+        <default-response url="."/>
+    </transition>
+
+    <actions>
+        <entity-find entity-name="party.PartyGroup" list="partyGroupList">
+            <search-form-inputs/></entity-find>
+    </actions>
+    <widgets>
+
+        <container-dialog id="CreatePartyGroupDialog" button-text="Create Party Group">
+            <form-single name="CreatePartyGroup" transition="createPartyGroup">
+
+                <auto-fields-entity entity-name="party.PartyGroup" field-type="edit"/>
+                <field name="submitButton"><default-field title="Create"><submit/></default-field></field>
+            </form-single>
+        </container-dialog>
+
+        <container-dialog id="DeletePartyGroupDialog" button-text="Delete Party Group">
+            <form-single name="PartyGroup" transition="deletePartyGroup">
+                <!--                <auto-fields-entity entity-name="party.Party" field-type="edit"/>-->
+                <field name="partyId"><default-field title="Party Id"><text-area/></default-field></field>
+                <field name="submitButton"><default-field title="Delete"><submit/></default-field></field>
+            </form-single>
+        </container-dialog>
+
+        <form-list name="ListPartyGroup" list="partyGroupList" header-dialog="true" skip-form="true">
+            <auto-fields-entity entity-name="party.PartyGroup" field-type="find-display"/>
+        </form-list>
+    </widgets>
+</screen>

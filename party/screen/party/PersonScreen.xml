@@ -5,7 +5,7 @@
     <transition name="createPerson">
 <!--        <service-call name="create#party.Person"/>-->
         <service-call name="party.PartyServices.create#PersonGroovy"/>
-        <default-response url="."/>
+        <default-response url="../ContactMechScreen?partyId=${partyId}"/>
     </transition>
 
 
@@ -16,7 +16,8 @@
 
     <actions>
         <entity-find entity-name="party.Person" list="personList">
-            <search-form-inputs/></entity-find>
+            <search-form-inputs/>
+        </entity-find>
     </actions>
     <widgets>
 
@@ -31,7 +32,7 @@
         <container-dialog id="DeletePersonDialog" button-text="Delete Person">
             <form-single name="DeletePerson" transition="deletePerson">
                 <!--                <auto-fields-entity entity-name="party.Party" field-type="edit"/>-->
-                <field name="personId"><default-field title="Person Id"><text-area/></default-field></field>
+                <field name="partyId"><default-field title="Party Id"><text-area/></default-field></field>
                 <field name="submitButton"><default-field title="Delete"><submit/></default-field></field>
             </form-single>
         </container-dialog>

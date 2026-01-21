@@ -1,0 +1,39 @@
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-2.1.xsd">
+
+    <parameter name="partyId" required="true"/>
+
+    <transition name="createContactMech">
+        <service-call name="create#party.ContactMech"/>
+        <default-response url="../PartyContactMechScreen">
+            <parameter name="partyId" from="partyId"/>
+            <parameter name="contactMechId" from="contactMechId"/>
+        </default-response>
+    </transition>
+
+    <actions>
+        <entity-find entity-name="party.ContactMech" list="contactMechList">
+            <search-form-inputs/>
+        </entity-find>
+    </actions>
+
+    <widgets>
+        <container-dialog id="CreateContactMechDialog" button-text="Create Contact Mechanism">
+            <form-single name="CreateContactMech" transition="createContactMech">
+                <field name="partyId" from="partyId">
+                    <default-field><hidden/></default-field>
+                </field>
+                <auto-fields-entity entity-name="party.ContactMech" field-type="edit"/>
+                <field name="submitButton">
+                    <default-field title="Create"><submit/></default-field>
+                </field>
+            </form-single>
+        </container-dialog>
+
+        <form-list name="ListContactMech" list="contactMechList"
+                   header-dialog="true" skip-form="true">
+            <auto-fields-entity entity-name="party.ContactMech"
+                                field-type="find-display"/>
+        </form-list>
+    </widgets>
+</screen>

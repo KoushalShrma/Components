@@ -3,5 +3,6 @@
            xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/moqui-conf-3.xsd"
            name="party" version="1.0.0">
     <component-name>party</component-name>
+    <component-name>tutorial</component-name>
 </component>
 
