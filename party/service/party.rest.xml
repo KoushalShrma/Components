@@ -10,42 +10,32 @@
 <!--party cr op-->
     <resource name="parties">
         <method type="post"><entity name="party.Party" operation="create"/></method>
-    </resource>
-    <resource name="parties">
-        <method type="get"><entity name="party.Person" operation="list"/></method>
+        <method type="get"><entity name="party.Party" operation="list"/></method>
     </resource>
 
 <!--    person cr op-->
     <resource name="persons">
-        <method type="post"><service name="part.PartyScreen.create#PersonGroovy"/></method>
-    </resource>
-    <resource name="persons">
+        <method type="post"><service name="party.PartyServices.create#PersonGroovy"/></method>
         <method type="get"><entity name="party.Person" operation="list"/></method>
     </resource>
     
 <!--    contact mech read op-->
     <resource name="contacts">
-        <method type="get">
-            <entity name="party.ContactMech" operation="list"/>
-        </method>
+        <method type="get"><entity name="party.ContactMech" operation="list"/></method>
+        <method type="post"><entity name="party.ContactMech" operation="create"/></method>
     </resource>
     
 <!--    party contact mech read op-->
     <resource name="party-contacts">
-        <method type="get">
-            <entity name="party.PartyContactMech" operation="list"/>
-        </method>
+        <method type="get"><entity name="party.PartyContactMech" operation="list"/></method>
+        <method type="post"><entity name="party.PartyContactMech" operation="create"/></method>
     </resource>
 
-<!--    party group read op-->
-    <resource name="party-group">
-        <method type="get">
-            <entity name="party.PartyGroup" operation="list"/>
-        </method>
-    </resource>
-    <resource name="party-group">
-        <method type="get">
-            <entity name="party.PartyGroup" operation="list"/>
-        </method>
+<!--    party group op-->
+    <resource name="party-groups">
+        <method type="get"><entity name="party.PartyGroup" operation="list"/></method>
+<!--        <method type="post"><service name="party.PartyServices.create#PartyGroup"/></method>-->
+        <method type="post"><entity name="party.PartyGroup" operation="create"/></method>
+
     </resource>
 </resource>

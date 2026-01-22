@@ -31,12 +31,6 @@
 
 
 
-
-
-
-
-
-
 <!--    create PartyGroup service using inline service-->
     <service verb="create" noun="PartyGroup" allow-remote="true" type="inline">
         <in-parameters>
